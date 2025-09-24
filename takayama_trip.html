@@ -735,20 +735,15 @@
                     </div>
                 </div>
             </div>
-            
-            <div class="progress-bar">
-                <div class="progress-fill" id="progressBar"></div>
-            </div>
-            <div class="progress-text" id="progressText">冒険の準備: 0% 完了</div>
         </div>
 
         <!-- Excitement Meter -->
         <div class="excitement-meter">
-            <h2>🎊 家族のワクワクメーター 🎊</h2>
+            <h2>🎊 出発までのワクワクメーター 🎊</h2>
             <div class="excitement-bar">
                 <div class="excitement-fill" id="excitementFill"></div>
             </div>
-            <p id="excitementText">みんなの気持ち: ワクワク開始！ 0% 🌱</p>
+            <p id="excitementText">出発まで: ワクワク計算中... 🌱</p>
         </div>
 
         <!-- Family Mission -->
@@ -1058,9 +1053,9 @@
 
         <!-- Weather Widget -->
         <div class="weather-widget">
-            <h3>🌤️ 天気予報チェック</h3>
-            <p>飛騨高山の天気をチェックして、最高のBBQ日和を確認しましょう！</p>
-            <button onclick="alert('素晴らしい天気予報です！☀️ BBQ日和間違いなし！')" style="background: rgba(255,255,255,0.2); border: 1px solid white; color: white; padding: 15px 25px; border-radius: 10px; cursor: pointer; font-size: 1.1rem;">天気予報を見る</button>
+            <h3>🌤️ 飛騨高山の天気予報</h3>
+            <p>最新の天気予報をチェックして、最高のBBQ日和を確認しましょう！</p>
+            <a href="https://weather.yahoo.co.jp/weather/jp/21/5410/21203.html" target="_blank" style="background: rgba(255,255,255,0.2); border: 1px solid white; color: white; padding: 15px 25px; border-radius: 10px; cursor: pointer; font-size: 1.1rem; text-decoration: none; display: inline-block; transition: all 0.3s ease;">📱 高山市の天気予報を見る</a>
         </div>
 
         <!-- Notes Section -->
@@ -1097,38 +1092,32 @@
         updateCountdown(); // 即座に実行
         setInterval(updateCountdown, 1000);
 
-        // Progress tracking
+        // Progress tracking (simplified - no progress bar display)
         function updateProgress() {
             const checkboxes = document.querySelectorAll('input[type="checkbox"]');
             const checkedBoxes = document.querySelectorAll('input[type="checkbox"]:checked');
             const progress = (checkedBoxes.length / checkboxes.length) * 100;
             
-            document.getElementById('progressBar').style.width = progress + '%';
-            document.getElementById('progressText').textContent = `冒険の準備: ${Math.round(progress)}% 完了 (${checkedBoxes.length}/${checkboxes.length})`;
-            
-            // Update excitement meter
-            updateExcitement(progress);
-            
-            // Celebration when reaching milestones
+            // Celebration when reaching milestones (optional - can be removed if not wanted)
             if (progress >= 25 && progress < 50 && !sessionStorage.getItem('milestone25')) {
                 setTimeout(() => {
-                    alert('🎉 25%達成！順調に準備が進んでいますね！');
+                    alert('🎉 準備が順調に進んでいますね！');
                     sessionStorage.setItem('milestone25', 'true');
                 }, 500);
             } else if (progress >= 50 && progress < 75 && !sessionStorage.getItem('milestone50')) {
                 setTimeout(() => {
-                    alert('🎊 半分完了！もうすぐ旅行ですね！');
+                    alert('🎊 準備も半分完了！');
                     sessionStorage.setItem('milestone50', 'true');
                 }, 500);
             } else if (progress >= 75 && progress < 100 && !sessionStorage.getItem('milestone75')) {
                 setTimeout(() => {
-                    alert('🚀 75%完了！あと少しで準備万端です！');
+                    alert('🚀 準備もあと少しで完璧！');
                     sessionStorage.setItem('milestone75', 'true');
                 }, 500);
             } else if (progress === 100 && !sessionStorage.getItem('milestone100')) {
                 setTimeout(() => {
                     confetti();
-                    alert('🎉🎊 完璧！すべての準備が完了しました！素晴らしい旅行になりそうですね！');
+                    alert('🎉🎊 すべての準備が完了しました！');
                     sessionStorage.setItem('milestone100', 'true');
                 }, 500);
             }
@@ -1296,9 +1285,8 @@
                     checkCompleted(checkbox);
                 }
             });
-            // Initialize excitement meter and progress
+            // Initialize progress and excitement
             updateProgress();
-            updateExcitement(0);
         });
 
         // Save checkbox states
